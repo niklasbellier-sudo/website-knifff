@@ -27,20 +27,21 @@
   if (location.hash === '#shop') setze('shop');
 })();
 
-/* Startbild der Ideen-Welt am Handy: ein Video, in dem der Kniff-Druckkopf das
-   Kniff-K druckt (assets/druck-k.mp4). Es läuft einmal, sobald die Ladeanzeige
-   weg und das Bild sichtbar ist, und noch einmal bei jedem Wechsel zurück in die
-   Ideen-Welt. Bei "Bewegung reduzieren" bleibt das Standbild. */
+/* Startbild der Ideen-Welt am Handy: Logo-Animation des Kniff-k (SVG + CSS, Klasse
+   .is-play). Sie laeuft einmal, sobald die Ladeanzeige weg und das Logo sichtbar ist,
+   und noch einmal bei jedem Wechsel zurueck in die Ideen-Welt. Ohne .is-play und bei
+   "Bewegung reduzieren" steht das fertige Logo da. */
 (() => {
-  const video = document.querySelector('[data-k-print] .k-ph__video');
-  if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const logo = document.querySelector('[data-k-print] .k-logoanim');
+  if (!logo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const handy = matchMedia('(max-width: 820px)');
   const home = document.querySelector('.k-home');
   const html = document.documentElement;
   const spiele = () => {
     if (!handy.matches || (home && home.dataset.welt !== 'idee')) return;
-    video.currentTime = 0;
-    video.play().catch(() => {});
+    logo.classList.remove('is-play');
+    void logo.getBoundingClientRect();
+    logo.classList.add('is-play');
   };
   const bereit = () => new Promise((ok) => {            // erst nach der Ladeanzeige
     if (!html.classList.contains('k-booting')) return ok();
@@ -51,10 +52,10 @@
   bereit().then(() => {
     new IntersectionObserver((e) => {
       if (e.some((x) => x.isIntersecting) && !gesehen) { gesehen = true; spiele(); }
-    }).observe(video);
+    }).observe(logo);
   });
   if (home) {
-    new MutationObserver(() => { if (home.dataset.welt === 'idee') spiele(); else video.pause(); })
+    new MutationObserver(() => { if (home.dataset.welt === 'idee') spiele(); })
       .observe(home, { attributes: true, attributeFilter: ['data-welt'] });
   }
 })();
