@@ -176,13 +176,12 @@
 .k-door--r .k-door__art { position: absolute; right: var(--gutter); top: 136px; width: min(400px, 76%); height: 274px; display: flex; align-items: flex-end; }
 .k-door--r .k-door__art img { width: 100%; filter: drop-shadow(0 12px 10px rgba(34, 28, 20, .28)); transition: transform 320ms var(--ease-out); }
 .k-door--r:hover .k-door__art img { transform: translateY(-8px); }
-/* Startseite, Ideen-Tür ohne Bild: Text sitzt mittig statt unten, ohne Trennlinie */
-@media (min-width: 821px) {
-  .k-home .k-door--l { justify-content: center; padding-top: 52px; }
-  .k-home .k-door--l::before { display: none; }
-  .k-home .k-door--l .k-door__txt { max-width: 480px; }
-}
+/* Ideen-Tür: fertiges Kundenprojekt (Treiben Sound) als Gegenstück zum Münzsortierer */
+.k-door--l .k-door__art { position: absolute; left: var(--gutter); top: 136px; width: min(380px, 64%); height: 274px; display: flex; align-items: flex-end; }
+.k-door--l .k-door__art img { width: 100%; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .5)); transition: transform 320ms var(--ease-out); }
+.k-door--l:hover .k-door__art img { transform: translateY(-8px); }
 .k-tag { position: absolute; right: 0; top: -8px; z-index: 2; padding: 4px 10px; border-radius: 999px; background: var(--amber); color: var(--ink-0); font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+.k-door--l .k-tag { right: auto; left: 0; }
 
 
 .k-bighead {
@@ -543,6 +542,7 @@ main:focus { outline: none; }
   .k-home .k-door { display: block; min-height: 0; padding: 12px 20px 8px; }
   .k-home .k-door__art { position: relative; left: auto; right: auto; top: auto; width: 100%; height: 240px; }
   .k-home .k-door__art img { height: 100%; object-fit: contain; }
+  .k-home .k-door--l .k-door__art { display: none; }   /* Ideen-Welt am Handy: Text direkt unter dem Umschalter */
   .k-home .k-tag { display: none; }
   .k-home .k-door__txt { gap: 10px; max-width: none; padding-top: 12px; }
   [data-welt="idee"] .k-door--r, [data-welt="idee"] .k-split__r,
